@@ -19,8 +19,6 @@
           aria-label="Search movies"
         />
       </p-inputgroup>
-
-
     </div>
   </header>
 
@@ -29,11 +27,7 @@
   }
 
   <div class="table-wrap">
-    <p-table
-      [value]="movies()"
-      [loading]="loading()"
-      [tableStyle]="{ 'min-width': '56rem' }"
-    >
+    <p-table [value]="movies()" [loading]="loading()" [tableStyle]="{ 'min-width': '56rem' }">
       <ng-template pTemplate="header">
         <tr>
           <th pSortableColumn="id">
@@ -44,6 +38,8 @@
             Name
             <p-sortIcon field="name" />
           </th>
+          <th>Directors</th>
+          <th>Actors</th>
         </tr>
       </ng-template>
 
@@ -51,7 +47,8 @@
         <tr>
           <td>{{ movie.id }}</td>
           <td class="name-cell">{{ movie.title }}</td>
-
+          <td>{{ movie.directors.map((d) => d.name).join(', ') }}</td>
+          <td>{{ movie.actors.map((a) => a.name).join(', ') }}</td>
         </tr>
       </ng-template>
 
@@ -62,5 +59,4 @@
       </ng-template>
     </p-table>
   </div>
-
 </section>
