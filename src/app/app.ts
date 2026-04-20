@@ -51,7 +51,7 @@ export class App {
   readonly errorMessage = signal('');
 
   constructor() {
-    this.loadMovies();
+    // this.loadMovies();
   }
 
   onSearchInput(event: Event): void {
